@@ -1,321 +1,227 @@
 # 🚀 Coherence AI
-### Intelligent Beam Correction System for Space-Based Solar Power
-
+### AI-assisted beam correction for flexible space antennas
+ 
 <p align="center">
-  <b>Helping future space-based solar power systems reduce energy losses through Artificial Intelligence.</b>
+  <b>YRYS AI Startup · SpaceTech track · «Ғылым әлемін ашамыз» 2026–2027</b>
 </p>
-
+ 
+<p align="center">
+  <a href="https://claude.ai/artifact/LH5w8ciL5QVCRAXJADh7M3"><b>▶️ Live demo (web simulation)</b></a> ·
+  <a href="https://claude.ai/artifact/TJ1RvVAfqSQmBTQTkdfVCP"><b>Pitch deck</b></a> ·
+  <a href="docs/TECHNICAL_DOCUMENTATION_EN.md"><b>Technical documentation</b></a>
+</p>
+ 
+Both links open in any browser, with no installation and no login.
+ 
+> **Honesty note.** This is a demonstration MVP. It does not transmit real microwave energy, and the AI does not measure a real radio beam. Beam offset and energy loss come from a rule-based demonstration model. All numbers below are **simulation values**, not experimental results.
+ 
 ---
-
-## 🌍 1. About the Project
-
-**Coherence AI** is an AI-powered system designed to detect antenna deformation and help correct microwave beam direction in Space-Based Solar Power (SBSP) systems.
-
-Space-based solar power is a technology that collects solar energy in space and transmits it to Earth using microwaves.
-
-However, large orbital antennas can experience temperature changes, structural deformation, and alignment errors.
-
-These problems can cause microwave beams to deviate from their intended direction, resulting in energy losses.
-
-**Our goal is to develop an intelligent system that helps detect these changes and calculate the necessary corrections.**
-
-## 🎯 2. Problem Statement
-
-Space-based solar power systems face several technical challenges:
-
-- Antennas heat up when exposed to sunlight.
-- Temperature changes can cause structural deformation.
-- Antenna deformation can affect beam alignment.
-- Incorrect alignment can reduce energy transmission efficiency.
-
-Even small structural changes can affect the precision of a large antenna system.
-
-## 💡 3. Our Solution
-
-Coherence AI combines sensor data analysis and artificial intelligence to monitor antenna conditions.
-
-The system is designed to:
-
-- Monitor temperature changes.
-- Detect structural deformation.
-- Analyze antenna condition.
-- Predict possible beam deviation.
-- Calculate the required correction.
-- Help maintain accurate beam alignment.
-
-Our project focuses on one important part of future space-based solar power systems: intelligent antenna monitoring and correction.
-
-## ⚙️ 4. How Does It Work?
-
-The system follows five main steps:
-
-1. **Data Collection** — Sensors collect temperature and deformation data.
-2. **Data Processing** — The collected information is transferred to the software.
-3. **AI Analysis** — The AI model analyzes the data and identifies possible problems.
-4. **Prediction** — The system estimates possible beam deviation.
-5. **Correction** — The software calculates a correction to restore the intended beam direction.
-
-### System Architecture
-
+ 
+## 🌍 1. About the project
+ 
+**Coherence AI** is a self-calibration layer for flexible phased-array antennas in space-based solar power (SBSP). Sensors measure how the antenna bends and heats up; AI estimates how far the microwave beam has drifted; the system corrects the phase of the antenna elements so the beam stays on the receiver.
+ 
+Space-based solar power collects sunlight in orbit and sends the energy to Earth with a microwave beam. The energy arrives in full only if the beam is aimed precisely.
+ 
+## 🎯 2. Problem
+ 
+- In orbit, the Sun heats one side of a large, thin antenna while the other side faces cold space.
+- The antenna bends, so the phases of its elements no longer match.
+- The microwave beam drifts away from the receiver on the ground.
+- Every bit of energy that misses the receiver is lost.
+ 
+This is a known SBSP challenge: JAXA simulated thermal distortion of antenna panels in its 2014 ground test, and Caltech's MAPLE experiment (2023) used a flexible, lightweight antenna array in orbit.
+ 
+## 👥 3. Customers
+ 
+| Stage | Customer | What they need |
+|---|---|---|
+| Now | University and research labs | An affordable test kit to study how flexible arrays deform and lose energy |
+| Next | SBSP startups and space agencies (e.g. Caltech SSPP, ESA SOLARIS, JAXA, Aetherflux) | Keeping flexible arrays aimed at the receiver |
+| Later | Makers of large deployable satellite antennas | The same shape problem in communication, radar and Earth observation |
+ 
+**Customer validation:** we are interviewing university space and radio labs and SBSP specialists. Until results are collected, customer demand is **to be validated**. Results will be added here.
+ 
+## 💡 4. Solution
+ 
+1. **Monitor** — flex and temperature sensors track the antenna's bending and temperature.
+2. **Read** — an ESP32 microcontroller reads the sensors.
+3. **Analyse** — the AI model estimates the beam offset and energy loss.
+4. **Correct** — the phase of each antenna element is adjusted, so the beam is steered back with no moving parts (the panel does not need to be bent back).
+ 
 ```text
-        TEMPERATURE SENSOR
-                 |
-                 v
-          DATA COLLECTION
-                 |
-                 v
-           DATA PROCESSING
-                 |
-                 v
-             AI MODEL
-                 |
-          +------+------+
-          |             |
-          v             v
-     DEFORMATION    BEAM DEVIATION
-      DETECTION       PREDICTION
-          |             |
-          +------+------+
-                 |
-                 v
-         CORRECTION SYSTEM
-                 |
-                 v
-        IMPROVED ALIGNMENT
+ Flexible antenna bends
+          │
+          ▼
+ Flex + temperature sensors
+          │
+          ▼
+     ESP32 reads data
+          │
+          ▼
+ AI estimates beam offset
+          │
+          ▼
+ Phase correction (no moving parts)
+          │
+          ▼
+   Beam back on receiver
 ```
-
-## 🤖 5. Role of Artificial Intelligence
-
-Artificial Intelligence is an important part of Coherence AI.
-
-The AI component is intended to analyze sensor measurements and help identify changes in antenna conditions.
-
-Its main functions include:
-
-- Sensor data analysis.
-- Deformation detection.
-- Beam deviation prediction.
-- Correction calculation.
-- System optimization.
-
-For example, if the antenna temperature increases, the system can analyze the measurements and estimate whether this change may affect antenna alignment.
-
-The AI model can then help determine the necessary correction.
-
-**AI is not included just for demonstration. It has a specific technical purpose in our project.**
-
-## 🖥️ 6. Minimum Viable Product (MVP)
-
-Our MVP is an educational prototype that demonstrates the main concept of Coherence AI.
-
-It consists of two possible components.
-
-### A. Digital Simulation
-
-The digital simulation is the main part of our MVP.
-
-Users will be able to:
-
-- View a model of a space-based solar power station.
-- Change the simulated temperature.
-- Change the solar angle.
-- Simulate antenna deformation.
-- Observe microwave beam deviation.
-- Activate the AI correction function.
-- Compare energy losses before and after correction.
-
-The simulation will also include graphs to visualize the difference between the two scenarios.
-
-### B. Physical Prototype (Optional)
-
-If resources are available, we plan to create a small physical model.
-
-Possible components:
-
-- ESP32 or Arduino.
-- Temperature sensor.
-- Bending sensor.
-- LEDs.
-- Flexible plastic plate.
-- Breadboard and wires.
-
-The physical prototype will demonstrate how sensor measurements can be collected and processed.
-
-**Important:** The prototype does not transmit real microwave energy. It is a safe educational demonstration of the system's concept.
-
-## 📊 7. Expected Results
-
-The project aims to demonstrate:
-
-- How temperature changes can affect antenna structure.
-- How deformation can cause beam deviation.
-- How AI can analyze sensor data.
-- How a correction algorithm can help restore beam alignment.
-- How system performance can be compared using simulation.
-
-We plan to visualize the results using graphs and interactive elements.
-
-Actual performance improvements will be evaluated during testing.
-
-## 🌌 8. Potential Applications
-
-Although Coherence AI focuses on space-based solar power systems, similar technologies may have applications in other fields.
-
-Potential application areas include:
-
-- Space-based solar power stations.
-- Satellite communication systems.
-- Large orbital antennas.
-- Radar systems.
-- Space telescopes.
-- Earth observation systems.
-
-## 💼 9. Business Model
-
-Coherence AI follows a potential **B2B (Business-to-Business)** business model.
-
-Our target customers include:
-
-- Space agencies.
-- Satellite manufacturers.
-- Space technology companies.
-- Research laboratories.
-- Universities.
-- Satellite communication companies.
-
-### Revenue Streams
-
-Our future revenue sources may include:
-
-1. **Software Licensing** — Providing companies with licenses to use Coherence AI.
-2. **Subscriptions** — Offering software updates and technical support through subscription plans.
-3. **Hardware Modules** — Providing sensor and control modules.
-4. **Technical Consulting** — Helping organizations integrate and configure the system.
-5. **Data Analysis Services** — Analyzing antenna performance and sensor data.
-
-### Value Proposition
-
-Coherence AI aims to help future space-based solar power systems maintain accurate antenna alignment and reduce potential energy losses.
-
-## 🛠️ 10. Technologies
-
-The final technology stack will depend on the implementation of the MVP.
-
-Possible technologies include:
-
-| Technology | Purpose |
+ 
+## 🤖 5. Role of AI
+ 
+| | Now (MVP) | Next stage |
+|---|---|---|
+| Inputs | Temperature, deformation | More sensors and measurement history |
+| Outputs | Beam-offset estimate, correction signal, energy-loss estimate | Predicting the offset in advance |
+| How it is made | Rule-based demonstration model | Model trained in Python on measured test-bench data, running on the ESP32 |
+ 
+Demonstration model used in the web simulation (d = deformation, %):
+ 
+- Loss without AI: `L = 85 × (d / 100)^1.425`
+- Loss with AI: `L_AI = L × 8 / 45`
+- Offset without AI: `θ = 2.40° × L / 45`
+- Offset with AI: `θ_AI = θ × 0.0125`
+ 
+We use a rule-based model today because we do not yet have measured beam data. A test bench will give labelled data to train a real model.
+ 
+## 🖥️ 6. MVP (prototype)
+ 
+### A. Web simulation — ready
+ 
+Open the [live demo](https://claude.ai/artifact/LH5w8ciL5QVCRAXJADh7M3). You can:
+ 
+- change temperature (20–120 °C) and deformation (0–100 %), or let heat bend the panel automatically;
+- see the antenna, the microwave beam and the receiver;
+- get the warning “Beam missed the receiver” when the loss exceeds 30 %;
+- switch **AI correction** on and see “AI is correcting the signal”;
+- compare energy loss without and with AI;
+- watch the **AI Correction Engine** panel update in real time;
+- run the one-click scenario “Demo: 64% deformation”.
+ 
+### B. Physical model — planned for the final stage
+ 
+A desk-size model: flexible plastic panel, flex sensor, temperature sensor (DS18B20), ESP32 and LEDs as antenna elements (green — on target, yellow — drifting, red — missed). It will be built for the final stage of the competition and will run on USB power only, with no lasers above class 2 and no open heat sources.
+ 
+## 📊 7. Results (simulation)
+ 
+At 64 % deformation:
+ 
+| | Without AI | With AI |
+|---|---|---|
+| Beam offset | 2.40° | 0.03° |
+| Energy loss | 45 % | 8 % |
+| Energy reaching the receiver | 55 % | 92 % |
+ 
+These are values from the demonstration model, not measurements.
+ 
+## 🆚 8. How we differ
+ 
+| Approach | What it does | Gap |
+|---|---|---|
+| In-house beam-pointing control | Each SBSP programme builds its own pointing system | Not reusable across arrays and vendors |
+| Pilot-signal steering | Corrects the beam from a reference signal sent up from the ground | Reacts to the beam; does not know the antenna's shape |
+| Optical shape measurement | Cameras or lasers measure the surface shape | Measures, but does not correct by itself |
+| **Coherence AI** | Shape + temperature sensing → AI estimate → phase correction | Works alongside the others; validation still ahead |
+ 
+## 💼 9. Business model and market
+ 
+**Model:** B2B.
+ 
+| Revenue stream | Who pays and why |
 |---|---|
-| Python | Programming and data processing |
-| HTML / CSS / JavaScript | Web simulation |
-| Machine Learning | AI model development |
-| ESP32 / Arduino | Physical prototype |
-| Sensors | Temperature and deformation measurements |
-| GitHub | Code storage and collaboration |
-
-## 📁 11. Project Structure
-
-The planned repository structure:
-
+| Software license | Per antenna array, for the calibration software |
+| Yearly subscription | Updates, model retraining and support |
+| Hardware modules | Sensor and control boards for test benches |
+| Integration consulting | Fitting the system to a customer's array |
+ 
+Prices: **to be validated** with first customers.
+ 
+**Market:** the space-based solar power market in 2025 is estimated at **USD 0.38 B** ([Meticulous Research](https://www.meticulousresearch.com/product/space-based-solar-power-market-6895)) to **USD 0.71 B** ([Global Market Insights](https://www.gminsights.com/industry-analysis/space-based-solar-power-market)). The reports disagree, so both are estimates; our share is to be validated.
+ 
+**Growth path:** MVP (web simulation) → physical model and measured test bench → lab validation with a small phased array → pilot with an SBSP or CubeSat team.
+ 
+## 🛠️ 10. Technologies
+ 
+| Technology | Why we chose it | Status |
+|---|---|---|
+| HTML / CSS / JavaScript | Simulation runs in any browser with no installation or login | Used in the MVP |
+| Rule-based model | Honest choice while we have no measured beam data | Used in the MVP |
+| ESP32 | Low-cost board that reads sensors, drives LEDs and talks to a laptop over USB or Wi-Fi | Physical model (planned) |
+| Flex sensor + DS18B20 | Measure the two causes of the problem: bending and temperature | Physical model (planned) |
+| Python + machine learning | Train a model on measured test-bench data | Next stage |
+| GitHub | Code, documentation and teamwork | In use |
+ 
+## 📁 11. Repository structure
+ 
 ```text
 Coherence-AI/
-│
-├── README.md
-│
-├── src/
-│   └── Main application code
-│
-├── models/
-│   └── AI model files
-│
-├── assets/
-│   ├── images/
-│   └── diagrams/
-│
-├── data/
-│   └── Dataset files
-│
-├── docs/
-│   └── Technical documentation
-│
-├── requirements.txt
-│
-└── BUSINESS_MODEL.md
+├── README.md                          ← this file
+└── docs/
+    ├── TECHNICAL_DOCUMENTATION_EN.md  ← technical documentation (EN)
+    └── Coherence_AI_Technical_Documentation_EN.pdf
 ```
-
-*This is a proposed structure and can be updated as development progresses.*
-
-## 🚀 12. Installation and Setup
-
-The following instructions are a template for a Python-based implementation.
-
-### Step 1. Clone the repository
-
-```bash
-git clone YOUR_GITHUB_REPOSITORY_URL
-```
-
-### Step 2. Open the project folder
-
-```bash
-cd Coherence-AI
-```
-
-### Step 3. Install dependencies
-
-```bash
-pip install -r requirements.txt
-```
-
-### Step 4. Run the application
-
-The exact command will be added after the application structure and entry point are finalized.
-
-## 🔬 13. Future Development
-
-Our future development plans include:
-
-- Improving AI prediction accuracy.
-- Integrating real sensor measurements.
-- Developing a physical prototype.
-- Improving the digital simulation.
-- Testing different antenna deformation scenarios.
-- Exploring the possibility of integration with real space systems.
-
-## ⚠️ 14. Project Limitations
-
-Coherence AI is currently an educational and research-oriented MVP project.
-
-We do not claim to have developed:
-
-- A real space-based solar power station.
-- A working orbital antenna.
-- A real microwave energy transmission system.
-- A flight-ready AI control system.
-- A commercially validated space technology.
-
-Our current objective is to demonstrate the concept through simulation and, if possible, a physical prototype.
-
-## 👥 15. Competition Information
-
-**Competition:** AEROO Space AI Competition
-
-**International Competition:** "Ғылым әлемін ашамыз"
-
-**Project Name:** Coherence AI
-
-**Project Category:** Artificial Intelligence / Space Technology
-
-**Development Stage:** MVP
-
-## 🎯 16. Our Mission
-
-Our mission is to contribute to the future of space-based solar energy by developing intelligent technologies that improve antenna monitoring, alignment, and system efficiency.
-
+ 
+Folders for the next stage: `firmware/` (ESP32 code), `models/` (AI model), `data/` (sensor data), `assets/` (images and diagrams).
+ 
+## 🧪 12. How to try it
+ 
+No installation is needed: open the [live demo](https://claude.ai/artifact/LH5w8ciL5QVCRAXJADh7M3), scroll to **Live Simulation**, set deformation to 64 % and switch **AI correction** on and off.
+ 
+## ⚠️ 13. Limitations
+ 
+- We have not built a real space solar power station, a working orbital antenna or a real microwave power transmission system.
+- The AI does not measure a real radio beam; beam values come from a demonstration model.
+- The AI in the MVP is rule-based, not yet a trained neural network.
+- The physical model is planned and is not part of the current MVP.
+- The system is not flight-ready and not commercially validated.
+ 
+## 🤝 14. How we used AI tools
+ 
+| Tool | What it helped with | What the team did |
+|---|---|---|
+| Claude (Anthropic) | Website and simulation code, documentation drafts | Gave content and requirements, checked and corrected the result |
+| ChatGPT (OpenAI) | README structure and coding help | Checked and edited the text |
+| Perplexity | Research on SBSP and phased arrays, questions for the organizers | Checked answers against sources |
+ 
+The idea, the simulation values and all decisions are the team's own.
+ 
+## 📚 15. Sources and licenses
+ 
+1. Caltech — [Space Solar Power Demonstrator (MAPLE), 2023](https://hr.caltech.edu/news/in-a-first-caltechs-space-solar-power-demonstrator-wirelessly-transmits-power-in-space)
+2. ESA — [SOLARIS](https://www.esa.int/Enabling_Support/Space_Engineering_Technology/SOLARIS)
+3. JAXA — [Microwave wireless power transmission R&D](https://www.kenkai.jaxa.jp/eng/research/ssps/ssps-mssps.html)
+4. Meticulous Research — [SBSP market 2025 (estimate)](https://www.meticulousresearch.com/product/space-based-solar-power-market-6895)
+5. Global Market Insights — [SBSP market 2025 (estimate)](https://www.gminsights.com/industry-analysis/space-based-solar-power-market)
+ 
+Website code was written for this project with no external code libraries. Fonts: Inter and Space Grotesk (SIL Open Font License). Simulation values come from our own demonstration model.
+ 
+## 👥 16. Team
+ 
+**Team Coherence AI** — four members. Following the competition rules, we show the team name and roles only.
+ 
+| Role | Responsibilities |
+|---|---|
+| Project lead | Idea, website, presentation, coordination |
+| AI & programming | Sensor data, AI model, code |
+| Documentation | Technical documentation, README, GitHub |
+| Business | Business model, market, customer interviews |
+ 
+## 🏆 17. Competition
+ 
+| | |
+|---|---|
+| Competition | «Ғылым әлемін ашамыз» 2026–2027 |
+| Section | YRYS AI Startup |
+| Track | SpaceTech |
+| Project | Coherence AI |
+| Stage | MVP |
+ 
+## 🎯 18. Our mission
+ 
 > We don't build the power station.
 > We build the intelligent system that helps it work better.
-
+ 
 ---
-
-**Coherence AI Team**
-
-*A smarter future for space-based solar energy.* 🚀
+ 
+**Team Coherence AI** · *A smarter future for space-based solar energy.* 🚀
